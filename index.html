@@ -15,6 +15,9 @@
             <img src="images/favicon.svg" alt="" width="40" height="40">
             Сторона А
         </h1>
+        <button type="button" id="open-cart">
+            Корзина <span id="cart-count" aria-live="polite"></span>
+        </button>
     </header>
     <main>
         <section>
@@ -22,5 +25,14 @@
             <div id="catalog"></div>
         </section>
     </main>
+    <dialog id="cart" aria-labelledby="cart-title">
+        <div class="cart-header">
+            <h2 id="cart-title">Корзина</h2>
+            <button type="button" id="close-cart" aria-label="Закрыть корзину">×</button>
+        </div>
+        <p id="empty-cart">Корзина пуста</p>
+        <ul id="cart-items"></ul>
+        <p class="cart-total">Итого <span id="cart-total"></span></p>
+    </dialog>
 </body>
 </html>
