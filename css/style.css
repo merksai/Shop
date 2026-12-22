@@ -210,6 +210,37 @@ button:focus-visible {
     color: #64635f;
 }
 
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    border: 1px solid #d6d4ce;
+    border-radius: 20px;
+}
+
+.quantity button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.quantity button:hover:not(:disabled) {
+    background: #e9e7df;
+}
+
+.quantity button:disabled {
+    color: #aaa;
+    cursor: default;
+}
+
+.quantity span {
+    min-width: 18px;
+    text-align: center;
+}
+
 .cart-actions {
     display: flex;
     flex-direction: column;
