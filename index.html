@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сторона А - магазин виниловых пластинок</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>
+            <img src="images/favicon.svg" alt="" width="40" height="40">
+            Сторона А
+        </h1>
+        <button type="button" id="open-cart">
+            Корзина <span id="cart-count" aria-live="polite"></span>
+        </button>
+    </header>
+    <main>
+        <section>
+            <h2>Виниловые пластинки</h2>
+            <div id="catalog"></div>
+        </section>
+    </main>
+    <dialog id="cart" aria-labelledby="cart-title">
+        <div class="dialog-header">
+            <h2 id="cart-title">Корзина</h2>
+            <button type="button" class="close-dialog" aria-label="Закрыть корзину">×</button>
+        </div>
+        <p id="empty-cart">Корзина пуста</p>
+        <ul id="cart-items"></ul>
+        <p class="cart-total">Итого <span id="cart-total"></span></p>
+        <button type="button" id="checkout">Оформить заказ</button>
+    </dialog>
+    <dialog id="order" aria-labelledby="order-title">
+        <div class="dialog-header">
+            <h2 id="order-title" aria-live="polite">Оформление заказа</h2>
+            <button type="button" class="close-dialog" aria-label="Закрыть окно">×</button>
+        </div>
+        <form id="order-form" method="dialog">
+            <label>
+                Имя
+                <input type="text" name="firstName" autocomplete="given-name" pattern=".*\S.*" required>
+            </label>
+            <label>
+                Фамилия
+                <input type="text" name="lastName" autocomplete="family-name" pattern=".*\S.*" required>
+            </label>
+            <label>
+                Адрес доставки
+                <input type="text" name="address" autocomplete="street-address" pattern=".*\S.*" required>
+            </label>
+            <label>
+                Контактный номер телефона
+                <input type="tel" name="phone" autocomplete="tel" placeholder="+7 (999) 123-45-67"
+                       pattern="\+?([ \(\)\-]*[0-9]){7,15}" title="Введите от 7 до 15 цифр" required>
+            </label>
+            <button type="submit">Создать заказ</button>
+        </form>
+    </dialog>
+</body>
+</html>
