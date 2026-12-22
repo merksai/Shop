@@ -4,6 +4,10 @@ const cartItems = document.getElementById("cart-items");
 const cartCount = document.getElementById("cart-count");
 const cartTotal = document.getElementById("cart-total");
 const emptyCart = document.getElementById("empty-cart");
+const checkout = document.getElementById("checkout");
+const orderDialog = document.getElementById("order");
+const orderForm = document.getElementById("order-form");
+const orderTitle = document.getElementById("order-title");
 
 let cart = loadCart();
 
@@ -74,6 +78,7 @@ function removeFromCart(id) {
 
 function updateCart() {
     emptyCart.hidden = cart.length > 0;
+    checkout.hidden = cart.length === 0;
     let total = 0;
     let count = 0;
 
@@ -170,8 +175,26 @@ document.getElementById("open-cart").addEventListener("click", () => {
     cartDialog.showModal();
 });
 
-document.getElementById("close-cart").addEventListener("click", () => {
+for (const button of document.querySelectorAll(".close-dialog")) {
+    button.addEventListener("click", () => button.closest("dialog").close());
+}
+
+checkout.addEventListener("click", () => {
     cartDialog.close();
+    orderTitle.textContent = "Оформление заказа";
+    orderForm.hidden = false;
+    orderDialog.showModal();
+    orderForm.elements.firstName.focus();
+});
+
+orderForm.addEventListener("submit", event => {
+    event.preventDefault();
+    cart = [];
+    updateCart();
+    orderForm.reset();
+    orderForm.hidden = true;
+    orderTitle.textContent = "Заказ создан!";
+    orderDialog.querySelector(".close-dialog").focus();
 });
 
 updateCart();

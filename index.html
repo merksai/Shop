@@ -26,13 +26,40 @@
         </section>
     </main>
     <dialog id="cart" aria-labelledby="cart-title">
-        <div class="cart-header">
+        <div class="dialog-header">
             <h2 id="cart-title">Корзина</h2>
-            <button type="button" id="close-cart" aria-label="Закрыть корзину">×</button>
+            <button type="button" class="close-dialog" aria-label="Закрыть корзину">×</button>
         </div>
         <p id="empty-cart">Корзина пуста</p>
         <ul id="cart-items"></ul>
         <p class="cart-total">Итого <span id="cart-total"></span></p>
+        <button type="button" id="checkout">Оформить заказ</button>
+    </dialog>
+    <dialog id="order" aria-labelledby="order-title">
+        <div class="dialog-header">
+            <h2 id="order-title" aria-live="polite">Оформление заказа</h2>
+            <button type="button" class="close-dialog" aria-label="Закрыть окно">×</button>
+        </div>
+        <form id="order-form" method="dialog">
+            <label>
+                Имя
+                <input type="text" name="firstName" autocomplete="given-name" pattern=".*\S.*" required>
+            </label>
+            <label>
+                Фамилия
+                <input type="text" name="lastName" autocomplete="family-name" pattern=".*\S.*" required>
+            </label>
+            <label>
+                Адрес доставки
+                <input type="text" name="address" autocomplete="street-address" pattern=".*\S.*" required>
+            </label>
+            <label>
+                Контактный номер телефона
+                <input type="tel" name="phone" autocomplete="tel" placeholder="+7 (999) 123-45-67"
+                       pattern="\+?([ \(\)\-]*[0-9]){7,15}" title="Введите от 7 до 15 цифр" required>
+            </label>
+            <button type="submit">Создать заказ</button>
+        </form>
     </dialog>
 </body>
 </html>
